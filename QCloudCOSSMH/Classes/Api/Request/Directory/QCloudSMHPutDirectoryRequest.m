@@ -9,6 +9,14 @@
 
 @implementation QCloudSMHPutDirectoryRequest
 
+- (instancetype)init
+{
+    self = [super init];
+    if (self) {
+        self.conflictStrategy = QCloudSMHConflictStrategyEnumAsk;
+    }
+    return self;
+}
 
 - (void)configureReuqestSerializer:(QCloudRequestSerializer *)requestSerializer responseSerializer:(QCloudResponseSerializer *)responseSerializer {
     NSArray *customRequestSerilizers = @[
@@ -43,6 +51,7 @@
         [self.requestData setValue:self.customHeaders[key] forHTTPHeaderField:key];
     }
     [self.requestData setQueryStringParamter:self.withInode?@"1":@"0" withKey:@"with_inode"];
+    [self.requestData setQueryStringParamter:QCloudSMHConflictStrategyByTransferToString(self.conflictStrategy) withKey:@"conflict_resolution_strategy"];
     return YES;
 }
 

@@ -8,6 +8,7 @@
 
 #import "QCloudSMHBizRequest.h"
 #import "QCloudSMHContentInfo.h"
+#import "QCloudSMHConflictStrategyEnumType.h"
 NS_ASSUME_NONNULL_BEGIN
 
 /**
@@ -24,6 +25,11 @@ NS_ASSUME_NONNULL_BEGIN
  是否返回 inode，即文件目录 ID，可选，默认不返回；
  */
 @property (nonatomic,assign)BOOL withInode;
+
+/**
+ 文件夹创建冲突策略（默认为ask, 目录不支持 overwrite）
+ */
+@property (nonatomic, assign) QCloudSMHConflictStrategyEnum conflictStrategy;
 
 -(void)setFinishBlock:(void (^ _Nullable)( QCloudSMHContentInfo * _Nullable result , NSError * _Nullable error ))QCloudRequestFinishBlock;
 @end

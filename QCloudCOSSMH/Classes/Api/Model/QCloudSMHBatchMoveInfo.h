@@ -11,6 +11,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface QCloudSMHBatchMoveInfo : NSObject
 
+/// 可选，跨 library 复制文件时，被复制的源文件所在的 library ID；
+@property (nonatomic,strong)NSString *fromLibraryId;
+
+
+/// 可选，跨 library 复制文件时，被复制的源文件所在的空间 ID；
+@property (nonatomic,strong)NSString *fromSpaceId;
+
 ///  被重命名或移动的源目录、相簿或文件路径；
 @property (nonatomic,strong)NSString *from;
 

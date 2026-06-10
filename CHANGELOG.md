@@ -1,3 +1,6 @@
+# 1.0.11
+1. 批量移动接口新增跨空间操作能力
+
 # 1.0.10
 1. 新增 46 个 API 接口（Token、Space、File、Directory、Recycle、Share 模块）
 2. 补齐部分接口缺失参数

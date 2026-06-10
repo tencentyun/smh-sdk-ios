@@ -45,7 +45,7 @@
     return YES;
 }
 
-- (void)setFinishBlock:(void (^_Nullable)(NSString *_Nullable result, NSError *_Nullable error))QCloudRequestFinishBlock {
+- (void)setFinishBlock:(void (^_Nullable)(NSDictionary *_Nullable result, NSError *_Nullable error))QCloudRequestFinishBlock {
     [super setFinishBlock:QCloudRequestFinishBlock];
 }
 

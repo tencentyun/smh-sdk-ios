@@ -11,6 +11,6 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, strong, nullable) NSString *accessToken;
 /// 是否使用内网域名生成文件访问链接，0 或 1，可选参数，默认不使用
 @property (nonatomic, assign) NSInteger internalDomain;
-- (void)setFinishBlock:(void (^_Nullable)(NSString *_Nullable result, NSError *_Nullable error))QCloudRequestFinishBlock;
+- (void)setFinishBlock:(void (^_Nullable)(NSDictionary *_Nullable result, NSError *_Nullable error))QCloudRequestFinishBlock;
 @end
 NS_ASSUME_NONNULL_END

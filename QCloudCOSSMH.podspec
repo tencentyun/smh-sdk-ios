@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = "QCloudCOSSMH"
-  s.version          = "1.0.10"
+  s.version          = "1.0.11"
   s.summary          = "QCloudCOSSMH 腾讯云iOS-SDK组件"
 
   s.homepage         = "https://cloud.tencent.com/"

@@ -26,7 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// 文档预览方式，如果设置为 pic 则以 jpg 格式预览文档首页，否则以 html 格式预览文档，可选参数
 @property (nonatomic, strong, nullable) NSString *type;
 
-- (void)setFinishBlock:(void (^_Nullable)(NSString *_Nullable result, NSError *_Nullable error))QCloudRequestFinishBlock;
+- (void)setFinishBlock:(void (^_Nullable)(NSDictionary *_Nullable result, NSError *_Nullable error))QCloudRequestFinishBlock;
 
 @end
 NS_ASSUME_NONNULL_END
