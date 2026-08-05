@@ -9,7 +9,7 @@
 
 #ifndef QCloudCOSSMHVersion_h
 #define QCloudCOSSMHVersion_h
-#define QCloudCOSSMHModuleVersionNumber 100011
+#define QCloudCOSSMHModuleVersionNumber 10012
 
 // dependency
 

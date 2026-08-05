@@ -551,5 +551,53 @@ static NSString * testContentCasFile = @"testContentCasFile";
     [self waitForExpectationsWithTimeout:30 handler:nil];
 }
 
+-(void)testCrossSpaceCopyFile{
+    
+    XCTestExpectation *expectation = [self expectationWithDescription:@"testCrossSpaceCopyFile"];
+
+    QCloudSMHCopyObjectRequest *req = [QCloudSMHCopyObjectRequest new];
+    req.spaceId = QCloudSMHTestTools.singleTool.getSpaceIdV2;
+    req.libraryId = QCloudSMHTestTools.singleTool.getLibraryIdV2;
+    
+    QCloudSMHBatchCopyInfo *info = [QCloudSMHBatchCopyInfo new];
+    info.to = @"AndroidUT/DownloadBigPlusDirTest/createFolder-rename/README.md";
+    info.conflictStrategy = QCloudSMHConflictStrategyEnumAsk;
+    info.fromSpaceId = @"space1ymfieplqwwu8";
+    info.from = @"README.md";
+    req.batchInfos = @[info];
+    [req setFinishBlock:^(QCloudSMHBatchResult *result, NSError *_Nullable error) {
+        XCTAssertNil(error);
+        XCTAssertNotNil(result);
+        XCTAssertTrue(result.status == QCloudSMHBatchTaskStatusSucceed);
+        [expectation fulfill];
+    }];
+    [[QCloudSMHService defaultSMHService] copyObject:req];
+    [self waitForExpectationsWithTimeout:100 handler:nil];
+}
+
+-(void)testCrossSpaceMoveFile{
+    
+    XCTestExpectation *expectation = [self expectationWithDescription:@"testCrossSpaceMoveFile"];
+
+    QCloudSMHMoveObjectRequest *req = [QCloudSMHMoveObjectRequest new];
+    req.spaceId = QCloudSMHTestTools.singleTool.getSpaceIdV2;
+    req.libraryId = QCloudSMHTestTools.singleTool.getLibraryIdV2;
+    
+    QCloudSMHBatchMoveInfo *info = [QCloudSMHBatchMoveInfo new];
+    info.to = @"AndroidUT/DownloadBigPlusDirTest/createFolder-rename/analysis_report_001.txt";
+    info.conflictStrategy = QCloudSMHConflictStrategyEnumAsk;
+    info.fromSpaceId = @"space1ymfieplqwwu8";
+    info.from = @"analysis_report_001.txt";
+    req.batchInfos = @[info];
+    [req setFinishBlock:^(QCloudSMHBatchResult *result, NSError *_Nullable error) {
+        XCTAssertNil(error);
+        XCTAssertNotNil(result);
+        XCTAssertTrue(result.status == QCloudSMHBatchTaskStatusSucceed);
+        [expectation fulfill];
+    }];
+    [[QCloudSMHService defaultSMHService] moveObject:req];
+    [self waitForExpectationsWithTimeout:100 handler:nil];
+}
+
 
 @end
